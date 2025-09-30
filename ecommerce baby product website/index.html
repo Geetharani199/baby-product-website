@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyKing - Premium Baby Products</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <p>⚡ Get free delivery on your orders of ₹50 and above!</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Top row with logo, search, and icons -->
+            <div class="header-top">
+                <div class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">B</div>
+                    <span class="logo-text">BabyKing</span>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" placeholder="Search here..." class="search-input" id="main-search">
+                    <i class="fas fa-search search-icon" onclick="performSearch()"></i>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="help-text">Help: 4455 6677</div>
+                    <button class="header-btn" onclick="showPage('account')"><i class="fas fa-user"></i></button>
+                    <button class="header-btn cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="navigation">
+                <button class="nav-btn active" data-page="home">Home</button>
+                <button class="nav-btn" data-page="about">About</button>
+                <button class="nav-btn" data-page="contact">Contact</button>
+                <button class="nav-btn" data-page="baby-fashion">Baby Fashion</button>
+                <button class="nav-btn" data-page="toys">Toys</button>
+                <button class="nav-btn" data-page="footwear">Footwear & Accessories</button>
+                <button class="nav-btn" data-page="furniture">Furniture & Bedding</button>
+                <button class="nav-btn" data-page="feeding">Mom&Babycare</button>
+                <button class="nav-btn" data-page="strollers">Strollers</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1>Welcome to BabyKing</h1>
+                    <p>Everything your baby needs, all in one place</p>
+                    <button class="hero-btn" onclick="showPage('baby-fashion')">Shop Now</button>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="categories">
+                <div class="container">
+                    <h2>Shop by Categories</h2>
+                    <div class="categories-grid">
+                        <div class="category-item" onclick="showPage('strollers')">
+                            <div class="category-image">
+                                <img src="IMG/IMG_20250824_195117_459.jpg">
+                            </div>
+                            <h3>Boys Fshion</h3>
+                        </div>
+                        <div class="category-item" onclick="showPage('furniture')">
+                            <div class="category-image">
+                                <img src="IMG/IMG_20250824_195115_947.jpg">
+                            </div>
+                            <h3>Girls Fashion</h3>
+                        </div>
+                        <div class="category-item" onclick="showPage('toys')">
+                            <div class="category-image">
+                                <img src="IMG/20682525a.webp">
+                            </div>
+                            <h3>Footware</h3>
+                        </div>
+                        <div class="category-item" onclick="showPage('feeding')">
+                            <div class="category-image">
+                                <img src="IMG/IMG_20250824_195157_036.jpg" >
+                            </div>
+                            <h3>Accessories</h3>
+                        </div>
+                        <div class="category-item" onclick="showPage('baby-fashion')">
+                            <div class="category-image">
+                                <img src="IMG/IMG_20250824_195229_011.jpg">
+                            </div>
+                            <h3>Toys</h3>
+                        </div>
+                        <div class="category-item" onclick="showPage('footwear')">
+                            <div class="category-image">
+                                <img src="IMG/IMG_20250824_195307_666.jpg">
+                            </div>
+                            <h3>Beds</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Arrivals Section -->
+            <section class="products-section">
+                <div class="container">
+                    <h2>New Arrivals</h2>
+                    <div class="products-grid" id="new-arrivals-grid">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Selling Section -->
+            <section class="products-section top-selling">
+                <div class="container">
+                    <h2>Top Selling</h2>
+                    <div class="products-grid" id="top-selling-grid">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brand Partners Section -->
+            <section class="brands-section">
+                <div class="container">
+                    <h2>Our Brand Partners</h2>
+                    <div class="brands-grid">
+                        <div class="brand-item">
+                            <img src="IMG/Baby-Product-Manufacturers-logo-8-1024x301.webp">
+                        </div>
+                        
+                       
+                        <div class="brand-item">
+                            <img src="IMG/images.png">
+                        </div>
+                        <div class="brand-item">
+                            <img src="IMG/images (6).png">
+                        </div>
+                        <div class="brand-item">
+                            <img src="IMG/Johnsons-Baby-Company-Logo.jpg" >
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Baby Fashion Page -->
+        <div id="baby-fashion-page" class="page catalog-page">
+            <section class="catalog-header">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > Baby Fashion
+                    </div>
+                    <h1>Baby Fashion</h1>
+                    <div class="catalog-actions">
+                        <div class="results-count">Showing 1-12 of 156 results</div>
+                        <div class="sort-filter">
+                            <span>Sort by</span>
+                            <select class="sort-select" onchange="applySorting(this.value, 'baby-fashion')">
+                                <option>Most popular</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest</option>
+                                <option>Customer Rating</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalog-content">
+                <div class="container">
+                    <div class="catalog-layout">
+                        <div class="filters-sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" checked onchange="applyFilters('baby-fashion')"> All items</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Baby girl</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Baby boy</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Unisex</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Age group</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 0-3 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 3-6 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 6-12 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 12-18 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 18-24 months</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Size</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Newborn</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 0-3M</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 3-6M</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 6-9M</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 9-12M</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 12-18M</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> 18-24M</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Brand</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Carter's</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Gerber</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> H&M Baby</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Baby Gap</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Target</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Price Range</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Under ₹120</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> ₹120 - ₹130</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> ₹130 - ₹150</label>
+                                    <label><input type="checkbox" onchange="applyFilters('baby-fashion')"> Over ₹150</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-main">
+                            <div class="products-grid catalog-grid" id="baby-fashion-grid">
+                                <!-- Products populated by JavaScript -->
+                            </div>
+                            <div class="pagination">
+                                <button class="page-btn">« Previous</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">Next »</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Toys Page -->
+        <div id="toys-page" class="page catalog-page">
+            <section class="catalog-header">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > Toys
+                    </div>
+                    <h1>Toys</h1>
+                    <div class="catalog-actions">
+                        <div class="results-count">Showing 1-12 of 89 results</div>
+                        <div class="sort-filter">
+                            <span>Sort by</span>
+                            <select class="sort-select" onchange="applySorting(this.value, 'toys')">
+                                <option>Most popular</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest</option>
+                                <option>Customer Rating</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalog-content">
+                <div class="container">
+                    <div class="catalog-layout">
+                        <div class="filters-sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" checked onchange="applyFilters('toys')"> All items</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Educational toys</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Musical toys</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Soft toys</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Building blocks</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Age group</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> 0-6 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> 6-12 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> 1-2 years</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> 2-3 years</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> 3+ years</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Brand</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Fisher-Price</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> VTech</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Melissa & Doug</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> LeapFrog</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Little Tikes</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Material</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Plastic</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Wood</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Fabric</label>
+                                    <label><input type="checkbox" onchange="applyFilters('toys')"> Metal</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-main">
+                            <div class="products-grid catalog-grid" id="toys-grid">
+                                <!-- Products populated by JavaScript -->
+                            </div>
+                            <div class="pagination">
+                                <button class="page-btn">« Previous</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">Next »</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footwear & Accessories Page -->
+        <div id="footwear-page" class="page catalog-page">
+            <section class="catalog-header">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > Footwear & Accessories
+                    </div>
+                    <h1>Footwear & Accessories</h1>
+                    <div class="catalog-actions">
+                        <div class="results-count">Showing 1-12 of 67 results</div>
+                        <div class="sort-filter">
+                            <span>Sort by</span>
+                            <select class="sort-select" onchange="applySorting(this.value, 'footwear')">
+                                <option>Most popular</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest</option>
+                                <option>Customer Rating</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalog-content">
+                <div class="container">
+                    <div class="catalog-layout">
+                        <div class="filters-sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" checked onchange="applyFilters('footwear')"> All items</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Shoes</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Socks</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Hats</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Bags</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Accessories</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Size</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> 0-3 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> 3-6 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> 6-12 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> 12-18 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> 18-24 months</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Gender</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Baby girl</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Baby boy</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Unisex</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Brand</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Nike</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Adidas</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Stride Rite</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> Robeez</label>
+                                    <label><input type="checkbox" onchange="applyFilters('footwear')"> See Kai Run</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-main">
+                            <div class="products-grid catalog-grid" id="footwear-grid">
+                                <!-- Products populated by JavaScript -->
+                            </div>
+                            <div class="pagination">
+                                <button class="page-btn">« Previous</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">Next »</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Furniture & Bedding Page -->
+        <div id="furniture-page" class="page catalog-page">
+            <section class="catalog-header">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > Furniture & bedding
+                    </div>
+                    <h1>Furniture & bedding</h1>
+                    <div class="catalog-actions">
+                        <div class="results-count">Showing 1-12 of 134 results</div>
+                        <div class="sort-filter">
+                            <span>Sort by</span>
+                            <select class="sort-select" onchange="applySorting(this.value, 'furniture')">
+                                <option>Most popular</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest</option>
+                                <option>Customer Rating</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalog-content">
+                <div class="container">
+                    <div class="catalog-layout">
+                        <div class="filters-sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" checked onchange="applyFilters('furniture')"> All items</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Cribs</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Changing tables</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Bedding</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Storage</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Age group</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> 0-6 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> 6-12 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> 1-2 years</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> 2-3 years</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Brand</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> IKEA</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Delta Children</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Babyletto</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Graco</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Price Range</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Under $50</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> $50 - $100</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> $100 - $200</label>
+                                    <label><input type="checkbox" onchange="applyFilters('furniture')"> Over $200</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-main">
+                            <div class="products-grid catalog-grid" id="furniture-grid">
+                                <!-- Products populated by JavaScript -->
+                            </div>
+                            <div class="pagination">
+                                <button class="page-btn">« Previous</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">Next »</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Strollers Page -->
+        <div id="strollers-page" class="page catalog-page">
+            <section class="catalog-header">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > Strollers and car seats
+                    </div>
+                    <h1>Strollers and car seats</h1>
+                    <div class="catalog-actions">
+                        <div class="results-count">Showing 1-12 of 78 results</div>
+                        <div class="sort-filter">
+                            <span>Sort by</span>
+                            <select class="sort-select" onchange="applySorting(this.value, 'strollers')">
+                                <option>Most popular</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest</option>
+                                <option>Customer Rating</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalog-content">
+                <div class="container">
+                    <div class="catalog-layout">
+                        <div class="filters-sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" checked onchange="applyFilters('strollers')"> All items</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Strollers</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Car seats</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Travel systems</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Age group</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> 0-6 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> 6-12 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> 1-2 years</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> 2-4 years</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Brand</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Chicco</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Baby Jogger</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> UPPAbaby</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Britax</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Graco</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Price</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Under $100</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> $100 - $200</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> $200 - $300</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> $300 - $500</label>
+                                    <label><input type="checkbox" onchange="applyFilters('strollers')"> Over $500</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-main">
+                            <div class="products-grid catalog-grid" id="strollers-grid">
+                                <!-- Products populated by JavaScript -->
+                            </div>
+                            <div class="pagination">
+                                <button class="page-btn">« Previous</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">Next »</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Feeding Page -->
+        <div id="feeding-page" class="page catalog-page">
+            <section class="catalog-header">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> Mom&babycare
+                    </div>
+                    <h1>Mom&Babycare</h1>
+                    <div class="catalog-actions">
+                        <div class="results-count">Showing 1-12 of 45 results</div>
+                        <div class="sort-filter">
+                            <span>Sort by</span>
+                            <select class="sort-select" onchange="applySorting(this.value, 'feeding')">
+                                <option>Most popular</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest</option>
+                                <option>Customer Rating</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalog-content">
+                <div class="container">
+                    <div class="catalog-layout">
+                        <div class="filters-sidebar">
+                            <h3>Filters</h3>
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" checked onchange="applyFilters('feeding')"> All items</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Bottles</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Sippy cups</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> High chairs</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Bibs</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Age group</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> 0-6 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> 6-12 months</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> 1-2 years</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> 2+ years</label>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Brand</h4>
+                                <div class="filter-options">
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Dr. Brown's</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Tommee Tippee</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Philips Avent</label>
+                                    <label><input type="checkbox" onchange="applyFilters('feeding')"> Munchkin</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-main">
+                            <div class="products-grid catalog-grid" id="feeding-grid">
+                                <!-- Products populated by JavaScript -->
+                            </div>
+                            <div class="pagination">
+                                <button class="page-btn">« Previous</button>
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">Next »</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Product Detail Page -->
+        <div id="product-detail-page" class="page">
+            <section class="product-detail">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > 
+                        <span id="product-category" onclick="showPage('baby-fashion')">Baby Fashion</span> > 
+                        <span id="product-name-breadcrumb">Product Name</span>
+                    </div>
+                    
+                    <div class="product-detail-content">
+                        <div class="product-images">
+                            <div class="main-image">
+                                <img id="main-product-image" src="" alt="">
+                                <div class="image-zoom" id="image-zoom"></div>
+                            </div>
+                            <div class="thumbnail-images" id="thumbnail-images">
+                                <!-- Thumbnails populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="product-info">
+                            <h1 id="product-detail-name"></h1>
+                            <div class="product-rating">
+                                <div class="stars" id="product-detail-stars"></div>
+                                <span class="rating-text" id="product-detail-rating"></span>
+                                <span class="review-count">(125 reviews)</span>
+                            </div>
+                            
+                            <div class="product-price">
+                                <span class="current-price" id="product-detail-price"></span>
+                                <span class="original-price" id="product-detail-original-price"></span>
+                                <span class="discount-badge" id="discount-badge"></span>
+                            </div>
+                            
+                            <div class="product-availability">
+                                <span class="in-stock">✓ In Stock</span>
+                                <span class="delivery-info">Free delivery on orders over $50</span>
+                            </div>
+                            
+                            <div class="product-options">
+                                <div class="option-group">
+                                    <label>Quantity</label>
+                                    <div class="quantity-selector">
+                                        <button onclick="changeQuantity(-1)">-</button>
+                                        <input type="number" id="quantity" value="1" min="1" max="10">
+                                        <button onclick="changeQuantity(1)">+</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-group" id="size-options" style="display: none;">
+                                    <label>Size</label>
+                                    <div class="size-buttons">
+                                        <button class="size-btn active" data-size="0-3M">0-3M</button>
+                                        <button class="size-btn" data-size="3-6M">3-6M</button>
+                                        <button class="size-btn" data-size="6-9M">6-9M</button>
+                                        <button class="size-btn" data-size="9-12M">9-12M</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-group" id="color-options" style="display: none;">
+                                    <label>Color</label>
+                                    <div class="color-buttons">
+                                        <button class="color-btn active" style="background: #ffc0cb;" data-color="Pink"></button>
+                                        <button class="color-btn" style="background: #87ceeb;" data-color="Blue"></button>
+                                        <button class="color-btn" style="background: #98fb98;" data-color="Green"></button>
+                                        <button class="color-btn" style="background: #ffb6c1;" data-color="Light Pink"></button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="buy-now-btn" onclick="buyNow()">
+                                    <i class="fas fa-bolt"></i> Buy Now
+                                </button>
+                                <button class="add-to-cart-btn" onclick="addToCartFromDetail()">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button class="wishlist-btn" onclick="addToWishlist()">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="product-features">
+                                <h3>Product Features</h3>
+                                <ul id="product-features-list">
+                                    <li>✓ 100% Organic Cotton</li>
+                                    <li>✓ Machine Washable</li>
+                                    <li>✓ Hypoallergenic</li>
+                                    <li>✓ Safety Tested</li>
+                                </ul>
+                                
+                                <div class="stock-checker">
+                                    <h4>Check the stock</h4>
+                                    <div class="pincode-input">
+                                        <input type="text" placeholder="Enter pincode" id="pincode-input">
+                                        <button onclick="checkStock()">Check</button>
+                                    </div>
+                                    <div class="delivery-estimate" id="delivery-estimate"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Details Tabs -->
+                    <div class="product-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                            <button class="tab-btn" onclick="showTab('specifications')">Specifications</button>
+                            <button class="tab-btn" onclick="showTab('expert-advice')">Expert advice</button>
+                            <button class="tab-btn" onclick="showTab('shipping')">Shipping & policy</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div id="description-tab" class="tab-pane active">
+                                <h3>Description</h3>
+                                <p id="product-description"></p>
+                                <div class="product-highlights">
+                                    <h4>Key Features:</h4>
+                                    <ul id="product-highlights-list">
+                                        <!-- Populated by JavaScript -->
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div id="specifications-tab" class="tab-pane">
+                                <h3>Specifications</h3>
+                                <div class="specs-table" id="product-specifications">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div id="expert-advice-tab" class="tab-pane">
+                                <h3>Expert advice</h3>
+                                <div class="expert-advice">
+                                    <div class="expert-tip">
+                                        <h4>👶 Age Recommendation</h4>
+                                        <p>Our experts recommend this product for its safety features and quality construction.</p>
+                                    </div>
+                                    <div class="expert-tip">
+                                        <h4>🛡️ Safety First</h4>
+                                        <p>Always check the product specifications and age recommendations before purchase.</p>
+                                    </div>
+                                    <div class="expert-tip">
+                                        <h4>🧼 Care Instructions</h4>
+                                        <p>Follow the care instructions to maintain product quality and safety.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="shipping-tab" class="tab-pane">
+                                <h3>Shipping & policy</h3>
+                                <div class="shipping-info">
+                                    <div class="shipping-option">
+                                        <h4>🚚 Standard Delivery</h4>
+                                        <p>Free delivery on orders over 500. Delivery in 3-7 business days.</p>
+                                    </div>
+                                    <div class="shipping-option">
+                                        <h4>⚡ Express Delivery</h4>
+                                        <p>999.99 flat rate. Delivery in 1-2 business days.</p>
+                                    </div>
+                                    <div class="shipping-option">
+                                        <h4>🔄 Easy Returns</h4>
+                                        <p>30-day return policy. Free returns for defective items.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reviews Section -->
+                    <div class="reviews-section">
+                        <div class="reviews-header">
+                            <h3>Customer Reviews</h3>
+                            <div class="review-summary">
+                                <div class="average-rating">
+                                    <span class="rating-number">4.5</span>
+                                    <div class="stars">★★★★☆</div>
+                                    <span class="total-reviews">Based on 125 reviews</span>
+                                </div>
+                                <button class="write-review-btn" onclick="openReviewModal()">Write Review</button>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-grid">
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">A</div>
+                                    <div>
+                                        <div class="reviewer-name">Ariel</div>
+                                        <div class="review-date">2 days ago</div>
+                                        <div class="stars">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p class="review-text">Great quality and very comfortable for my baby. The material is soft and the fit is perfect. Highly recommended!</p>
+                                <div class="review-helpful">
+                                    <button class="helpful-btn">👍 Helpful (12)</button>
+                                </div>
+                            </div>
+                            
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">J</div>
+                                    <div>
+                                        <div class="reviewer-name">Jennifer</div>
+                                        <div class="review-date">5 days ago</div>
+                                        <div class="stars">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p class="review-text">Perfect size and excellent material. My baby loves it! Fast delivery and great packaging.</p>
+                                <div class="review-helpful">
+                                    <button class="helpful-btn">👍 Helpful (8)</button>
+                                </div>
+                            </div>
+                            
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">S</div>
+                                    <div>
+                                        <div class="reviewer-name">Sandra Lee</div>
+                                        <div class="review-date">1 week ago</div>
+                                        <div class="stars">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p class="review-text">Amazing product! Fast delivery and great customer service. The quality exceeded my expectations.</p>
+                                <div class="review-helpful">
+                                    <button class="helpful-btn">👍 Helpful (15)</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="load-more-reviews">Load More Reviews</button>
+                    </div>
+                    
+                    <!-- Related Products -->
+                    <div class="related-products">
+                        <h3>You might also like</h3>
+                        <div class="related-products-grid" id="related-products-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page">
+            <section class="about-hero">
+                <div class="container">
+                    <h1>About BabyKing</h1>
+                    <p>Your trusted partner in providing the best for your little ones since 2010</p>
+                </div>
+            </section>
+            
+            <section class="about-content">
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="about-text">
+                            <h2>Our Story</h2>
+                            <p>BabyKing was founded with a simple mission: to provide parents with safe, high-quality, and affordable baby products. We understand that every parent wants the best for their child, and we're here to make that possible.</p>
+                            
+                            <p>Over the years, we've built strong partnerships with trusted brands and manufacturers who share our commitment to safety and quality. Our team of experts carefully selects every product in our catalog to ensure it meets the highest standards.</p>
+                            
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-number">50,000+</div>
+                                    <div class="stat-label">Happy Customers</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">10,000+</div>
+                                    <div class="stat-label">Products</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">99%</div>
+                                    <div class="stat-label">Satisfaction Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-image">
+                            <img src="IMG/IMG_20250815_192725_035.jpg">
+                        </div>
+                    </div>
+                    
+                    <div class="values-section">
+                        <h2>Our Values</h2>
+                        <div class="values-grid">
+                            <div class="value-item">
+                                <div class="value-icon">🛡️</div>
+                                <h3>Safety First</h3>
+                                <p>Every product is rigorously tested and certified to meet the highest safety standards.</p>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">💎</div>
+                                <h3>Quality Guaranteed</h3>
+                                <p>We work only with trusted brands and manufacturers who share our commitment to excellence.</p>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">💝</div>
+                                <h3>Customer Care</h3>
+                                <p>Our dedicated support team is here to help you every step of the way.</p>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-icon">🌱</div>
+                                <h3>Sustainability</h3>
+                                <p>We're committed to offering eco-friendly products that are safe for babies and the planet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page">
+            <section class="contact-hero">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p>We're here to help! Get in touch with our friendly customer service team.</p>
+                </div>
+            </section>
+            
+            <section class="contact-content">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h2>Get in Touch</h2>
+                            <div class="contact-methods">
+                                <div class="contact-method">
+                                    <div class="contact-icon">📞</div>
+                                    <div>
+                                        <h3>Phone Support</h3>
+                                        <p>Call us: 4455 6677</p>
+                                        <p>Mon-Fri: 9AM-6PM</p>
+                                    </div>
+                                </div>
+                                <div class="contact-method">
+                                    <div class="contact-icon">✉️</div>
+                                    <div>
+                                        <h3>Email Support</h3>
+                                        <p>support@babyking.com</p>
+                                        <p>We reply within 24 hours</p>
+                                    </div>
+                                </div>
+                                <div class="contact-method">
+                                    <div class="contact-icon">📍</div>
+                                    <div>
+                                        <h3>Visit Our Store</h3>
+                                        <p>123 Baby Street, City, State 12345</p>
+                                        <p>Mon-Sat: 10AM-8PM, Sun: 12PM-6PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <h2>Send us a Message</h2>
+                            <form id="contact-form" onsubmit="submitContactForm(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name *</label>
+                                        <input type="text" id="firstName" name="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name *</label>
+                                        <input type="text" id="lastName" name="lastName" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone</label>
+                                        <input type="tel" id="phone" name="phone">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="subject">Subject *</label>
+                                    <select id="subject" name="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="order">Order Inquiry</option>
+                                        <option value="product">Product Question</option>
+                                        <option value="return">Return/Exchange</option>
+                                        <option value="complaint">Complaint</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" name="message" rows="5" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="submit-btn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Section -->
+                    <div class="faq-section">
+                        <h2>Frequently Asked Questions</h2>
+                        <div class="faq-grid">
+                            <div class="faq-item">
+                                <h3 onclick="toggleFAQ(this)">
+                                    How can I track my order? 
+                                    <span class="faq-icon">+</span>
+                                </h3>
+                                <div class="faq-answer">
+                                    <p>You can track your order by logging into your account and viewing your order history. You'll also receive email updates with tracking information once your order ships.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <h3 onclick="toggleFAQ(this)">
+                                    What is your return policy? 
+                                    <span class="faq-icon">+</span>
+                                </h3>
+                                <div class="faq-answer">
+                                    <p>We offer a 30-day return policy for unopened items in original packaging. Items must be in new condition for a full refund. Return shipping is free for defective items.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <h3 onclick="toggleFAQ(this)">
+                                    How can I know about the shipping cost and tax? 
+                                    <span class="faq-icon">+</span>
+                                </h3>
+                                <div class="faq-answer">
+                                    <p>Shipping costs and taxes are calculated at checkout based on your location and the items in your cart. We offer free shipping on orders over $50.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <h3 onclick="toggleFAQ(this)">
+                                    What is the delivery timeline for the products? 
+                                    <span class="faq-icon">+</span>
+                                </h3>
+                                <div class="faq-answer">
+                                    <p>Standard delivery takes 3-7 business days. Express delivery (1-2 business days) is available for an additional fee. Same-day delivery is available in select areas.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <h3 onclick="toggleFAQ(this)">
+                                    Are there any offers for bulk orders or regular customers? 
+                                    <span class="faq-icon">+</span>
+                                </h3>
+                                <div class="faq-answer">
+                                    <p>Yes! We offer bulk discounts for orders over $200 and have a loyalty program for regular customers with exclusive deals and early access to new products.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkout-page" class="page">
+            <section class="checkout-section">
+                <div class="container">
+                    <div class="breadcrumb">
+                        <span onclick="showPage('home')">Home</span> > 
+                        <span onclick="toggleCart()">Cart</span> > 
+                        Checkout
+                    </div>
+                    
+                    <h1>Checkout</h1>
+                    
+                    <div class="checkout-layout">
+                        <!-- Order Summary -->
+                        <div class="order-summary">
+                            <h2>Order Summary</h2>
+                            <div class="checkout-items" id="checkout-items">
+                                <!-- Items populated by JavaScript -->
+                            </div>
+                            <div class="order-totals">
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span id="checkout-subtotal">₹0.00</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Shipping:</span>
+                                    <span id="checkout-shipping">Free</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Tax:</span>
+                                    <span id="checkout-tax">₹0.00</span>
+                                </div>
+                                <div class="total-row total-final">
+                                    <span><strong>Total:</strong></span>
+                                    <span><strong id="checkout-total">₹0.00</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Checkout Form -->
+                        <div class="checkout-form">
+                            <form id="checkout-form" onsubmit="processOrder(event)">
+                                <div class="checkout-section-group">
+                                    <h3>Contact Information</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="checkout-email">Email Address *</label>
+                                            <input type="email" id="checkout-email" name="email" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="checkout-phone">Phone Number</label>
+                                            <input type="tel" id="checkout-phone" name="phone">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkout-section-group">
+                                    <h3>Shipping Address</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="checkout-firstName">First Name *</label>
+                                            <input type="text" id="checkout-firstName" name="firstName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="checkout-lastName">Last Name *</label>
+                                            <input type="text" id="checkout-lastName" name="lastName" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="checkout-address">Street Address *</label>
+                                        <input type="text" id="checkout-address" name="address" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="checkout-apartment">Apartment, suite, etc. (optional)</label>
+                                        <input type="text" id="checkout-apartment" name="apartment">
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="checkout-city">City *</label>
+                                            <input type="text" id="checkout-city" name="city" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="checkout-state">State *</label>
+                                            <select id="checkout-state" name="state" required>
+                                                <option value="">Select State</option>
+                                                <option value="AL">Tamil Nadu</option>
+                                                <option value="CA">Karnataka</option>
+                                                <option value="FL">Hyderabad</option>
+                                                <option value="NY">Pondicherry</option>
+                                                <option value="TX">Goa</option>
+                                                <!-- Add more states as needed -->
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="checkout-zip">ZIP Code *</label>
+                                            <input type="text" id="checkout-zip" name="zip" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkout-section-group">
+                                    <h3>Payment Information</h3>
+                                    <div class="payment-methods">
+                                        <label class="payment-method">
+                                            <input type="radio" name="paymentMethod" value="card" checked>
+                                            <span class="payment-label">
+                                                <i class="fas fa-credit-card"></i>
+                                                Credit/Debit Card
+                                            </span>
+                                        </label>
+                                        <label class="payment-method">
+                                            <input type="radio" name="paymentMethod" value="paypal">
+                                            <span class="payment-label">
+                                                <i class="fab fa-paypal"></i>
+                                                PayPal
+                                            </span>
+                                        </label>
+                                        <label class="payment-method">
+                                            <input type="radio" name="paymentMethod" value="applepay">
+                                            <span class="payment-label">
+                                                <i class="fab fa-apple-pay"></i>
+                                                Apple Pay
+                                            </span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div id="card-details" class="card-details">
+                                        <div class="form-group">
+                                            <label for="checkout-cardNumber">Card Number *</label>
+                                            <input type="text" id="checkout-cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="checkout-expiry">Expiry Date *</label>
+                                                <input type="text" id="checkout-expiry" name="expiry" placeholder="MM/YY" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="checkout-cvv">CVV *</label>
+                                                <input type="text" id="checkout-cvv" name="cvv" placeholder="123" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="checkout-cardName">Name on Card *</label>
+                                            <input type="text" id="checkout-cardName" name="cardName" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkout-section-group">
+                                    <h3>Delivery Options</h3>
+                                    <div class="delivery-options">
+                                        <label class="delivery-option">
+                                            <input type="radio" name="deliveryMethod" value="standard" checked onchange="updateShipping()">
+                                            <span class="delivery-label">
+                                                <div>
+                                                    <strong>Standard Delivery</strong>
+                                                    <div class="delivery-time">3-7 business days</div>
+                                                </div>
+                                                <span class="delivery-price">Free</span>
+                                            </span>
+                                        </label>
+                                        <label class="delivery-option">
+                                            <input type="radio" name="deliveryMethod" value="express" onchange="updateShipping()">
+                                            <span class="delivery-label">
+                                                <div>
+                                                    <strong>Express Delivery</strong>
+                                                    <div class="delivery-time">1-2 business days</div>
+                                                </div>
+                                                <span class="delivery-price">₹50</span>
+                                            </span>
+                                        </label>
+                                        <label class="delivery-option">
+                                            <input type="radio" name="deliveryMethod" value="overnight" onchange="updateShipping()">
+                                            <span class="delivery-label">
+                                                <div>
+                                                    <strong>Overnight Delivery</strong>
+                                                    <div class="delivery-time">Next business day</div>
+                                                </div>
+                                                <span class="delivery-price">₹99</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkout-actions">
+                                    <button type="button" class="back-to-cart-btn" onclick="toggleCart()">
+                                        <i class="fas fa-arrow-left"></i> Back to Cart
+                                    </button>
+                                    <button type="submit" class="place-order-btn">
+                                        <i class="fas fa-lock"></i> Place Order
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Order Confirmation/Thank You Page -->
+        <div id="order-confirmation-page" class="page">
+            <section class="order-confirmation-section">
+                <div class="container">
+                    <div class="confirmation-content">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        
+                        <h1>Thank You for Your Order!</h1>
+                        <p class="confirmation-message">Your order has been successfully placed and is being processed.</p>
+                        
+                        <div class="order-details">
+                            <h2>Order Details</h2>
+                            <div class="order-info">
+                                <div class="order-number">
+                                    <strong>Order Number:</strong> <span id="confirmation-order-number"></span>
+                                </div>
+                                <div class="order-date">
+                                    <strong>Order Date:</strong> <span id="confirmation-order-date"></span>
+                                </div>
+                                <div class="order-email">
+                                    <strong>Email:</strong> <span id="confirmation-email"></span>
+                                </div>
+                                <div class="order-total">
+                                    <strong>Total:</strong> <span id="confirmation-total"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-items-summary">
+                            <h3>Items Ordered</h3>
+                            <div class="confirmed-items" id="confirmation-items">
+                                <!-- Items populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="shipping-info">
+                            <h3>Shipping Information</h3>
+                            <div class="shipping-address" id="confirmation-shipping-address">
+                                <!-- Address populated by JavaScript -->
+                            </div>
+                            <div class="delivery-method" id="confirmation-delivery-method">
+                                <!-- Delivery method populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="next-steps">
+                            <h3>What's Next?</h3>
+                            <ul>
+                                <li>📧 You'll receive an order confirmation email shortly</li>
+                                <li>📦 We'll send you tracking information once your order ships</li>
+                                <li>🚚 Your order will be delivered to the address provided</li>
+                                <li>❓ Questions? Contact our support team at 4455 6677</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="confirmation-actions">
+                            <button class="continue-shopping-btn" onclick="showPage('home')">
+                                <i class="fas fa-arrow-left"></i> Continue Shopping
+                            </button>
+                            <button class="view-orders-btn" onclick="showPage('account'); showAccountTab('orders')">
+                                <i class="fas fa-list"></i> View My Orders
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Account Page -->
+        <div id="account-page" class="page">
+            <section class="account-section">
+                <div class="container">
+                    <h1>My Account</h1>
+                    
+                    <div class="account-tabs">
+                        <button class="account-tab-btn active" onclick="showAccountTab('login')">Login / Register</button>
+                        <button class="account-tab-btn" onclick="showAccountTab('orders')">My Orders</button>
+                        <button class="account-tab-btn" onclick="showAccountTab('wishlist')">Wishlist</button>
+                        <button class="account-tab-btn" onclick="showAccountTab('profile')">Profile</button>
+                    </div>
+                    
+                    <div class="account-content">
+                        <div id="login-tab" class="account-tab-pane active">
+                            <div class="auth-forms">
+                                <div class="login-form">
+                                    <h2>Login</h2>
+                                    <form onsubmit="handleLogin(event)">
+                                        <div class="form-group">
+                                            <label for="loginEmail">Email</label>
+                                            <input type="email" id="loginEmail" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="loginPassword">Password</label>
+                                            <input type="password" id="loginPassword" required>
+                                        </div>
+                                        <button type="submit" class="auth-btn">Login</button>
+                                    </form>
+                                    <p class="auth-link">Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a></p>
+                                </div>
+                                
+                                <div class="register-form" style="display: none;">
+                                    <h2>Register</h2>
+                                    <form onsubmit="handleRegister(event)">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="regFirstName">First Name</label>
+                                                <input type="text" id="regFirstName" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="regLastName">Last Name</label>
+                                                <input type="text" id="regLastName" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regEmail">Email</label>
+                                            <input type="email" id="regEmail" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regPassword">Password</label>
+                                            <input type="password" id="regPassword" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="regConfirmPassword">Confirm Password</label>
+                                            <input type="password" id="regConfirmPassword" required>
+                                        </div>
+                                        <button type="submit" class="auth-btn">Register</button>
+                                    </form>
+                                    <p class="auth-link">Already have an account? <a href="#" onclick="showLoginForm()">Login here</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="orders-tab" class="account-tab-pane">
+                            <h2>My Orders</h2>
+                            <div class="orders-list" id="orders-list">
+                                <div class="order-item">
+                                    <div class="order-header">
+                                        <div class="order-number">Order #BK2024001</div>
+                                        <div class="order-date">January 15, 2024</div>
+                                        <div class="order-status delivered">Delivered</div>
+                                    </div>
+                                    <div class="order-items">
+                                        <div class="order-item-detail">
+                                            <img src="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwY2xvdGhpbmc|ZW58MXx8fHwxNzU4ODY5NDI1fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Product">
+                                            <div class="item-info">
+                                                <div class="item-name">Cotton Baby Onesie</div>
+                                                <div class="item-price">₹100 x 2</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="order-total">Total: ₹200</div>
+                                </div>
+                                
+                                <div class="order-item">
+                                    <div class="order-header">
+                                        <div class="order-number">Order #BK2024002</div>
+                                        <div class="order-date">January 20, 2024</div>
+                                        <div class="order-status processing">Processing</div>
+                                    </div>
+                                    <div class="order-items">
+                                        <div class="order-item-detail">
+                                            <img src="https://images.unsplash.com/photo-1659629150656-b6f87bd86954?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwdG95cyUyMGNvbG9yZnVsfGVufDF8fHx8MTc1ODg1NTczMHww&ixlib=rb-4.1.0&q=80&w=1080" alt="Product">
+                                            <div class="item-info">
+                                                <div class="item-name">Educational Toy Set</div>
+                                                <div class="item-price">₹350 x 1</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="order-total">Total: ₹350</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="wishlist-tab" class="account-tab-pane">
+                            <h2>My Wishlist</h2>
+                            <div class="wishlist-grid" id="wishlist-grid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div id="profile-tab" class="account-tab-pane">
+                            <h2>My Profile</h2>
+                            <form class="profile-form" onsubmit="updateProfile(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileFirstName">First Name</label>
+                                        <input type="text" id="profileFirstName" value="Geetha">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileLastName">Last Name</label>
+                                        <input type="text" id="profileLastName" value="Rani">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail">Email</label>
+                                    <input type="email" id="profileEmail" value="geetha.venu@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profilePhone">Phone</label>
+                                    <input type="tel" id="profilePhone" value=" 234 567 8900">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileAddress">Address</label>
+                                    <textarea id="profileAddress" rows="3">123 Main Street, City, State 12345</textarea>
+                                </div>
+                                <button type="submit" class="update-btn">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-subtotal">
+                    <span>Subtotal: ₹<span id="cart-subtotal">0.00</span></span>
+                </div>
+                <div class="cart-shipping">
+                    <span>Shipping: <span id="cart-shipping">Free</span></span>
+                </div>
+                <div class="cart-total">
+                    <strong>Total: ₹<span id="cart-total">0.00</span></strong>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <button class="view-cart-btn" onclick="viewFullCart()">View Cart</button>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast">
+        <div class="toast-content">
+            <span class="toast-icon">✓</span>
+            <span class="toast-message">Product added to cart!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">B</div>
+                        <span class="logo-text">BabyKing</span>
+                    </div>
+                    <p>Your trusted partner for all baby products. We provide quality, safety, and comfort for your little ones.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Top categories</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('baby-fashion')">Baby fashion</a></li>
+                        <li><a href="#" onclick="showPage('toys')">Toys</a></li>
+                        <li><a href="#" onclick="showPage('footwear')">Footwear</a></li>
+                        <li><a href="#" onclick="showPage('furniture')">Furniture</a></li>
+                        <li><a href="#" onclick="showPage('feeding')">Feeding</a></li>
+                        <li><a href="#" onclick="showPage('strollers')">Strollers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer support</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('contact')">Help & FAQ</a></li>
+                        <li><a href="#">Order Status</a></li>
+                        <li><a href="#">Shipping info</a></li>
+                        <li><a href="#">Returns & Exchange</a></li>
+                        <li><a href="#">Size guide</a></li>
+                        <li><a href="#">Care instructions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>About BabyKing</h3>
+                    <ul>
+                        <li><a href="#">Quality Promise</a></li>
+                        <li><a href="#">Safety Standards</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press releases</a></li>
+                        <li><a href="#">Investor relations</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 BabyKing. All rights reserved.</p>
+                <div class="payment-methods">
+                    <span>We accept:</span>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="scroll-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
